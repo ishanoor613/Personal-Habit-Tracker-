@@ -26,9 +26,9 @@ body.subpage main{padding-top:0}
 
 .wrap{max-width:1050px;margin:auto;padding:24px 16px}
 .tabs{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:12px;background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:0 8px 25px #102e1d0d;margin-top:-36px;position:relative;z-index:2}
-.tab{border:1px solid #218653;background:linear-gradient(180deg,#f4fbf5,#e9f4ec);color:#315b40;padding:10px 16px;border-radius:10px;font:700 .86rem Manrope;cursor:pointer;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:.18s;box-shadow:0 2px 7px rgba(33,134,83,.10)}
+.tab{flex:1 0 auto;text-align:center;border:1px solid #218653;background:linear-gradient(180deg,#f4fbf5,#e9f4ec);color:#315b40;padding:10px 16px;border-radius:10px;font:700 .86rem Manrope;cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:.18s;box-shadow:0 2px 7px rgba(33,134,83,.10)}
 .tab.history-tab{background:linear-gradient(180deg,#eaf6ed,#dcefe1);color:#245b39}
-.tab[data-habit-tab]{background:#f4f7f5;color:#294c39;padding:10px 18px;font-size:.88rem;font-weight:800;max-width:240px}
+.tab[data-habit-tab]{background:#f4f7f5;color:#294c39;padding:10px 18px;font-size:.88rem;font-weight:800;max-width:100%}
 .tab:hover,.tab.active{background:#1d7048;border-color:#1d7048;color:#fff;box-shadow:0 5px 14px #173c2425}
 
 main{padding-top:25px}
@@ -279,15 +279,18 @@ function renderCheckins(){
   list.innerHTML=active.map(h=>{
     const st=h.logs?.[today]||'';
     const b=blinkId===String(h.id)?' blink':'';
-    return `<div class="checkin-item"><div class="checkin-name">${esc(h.name)}</div><div class="checkin-options"><button type="button" class="is-done ${st==='done'?'chosen':''}" data-check="done" data-id="${esc(h.id)}" aria-label="Tick ${esc(h.name)}" title="Tick">✓</button><button type="button" class="is-notdone ${st==='notdone'?'chosen':''}" data-check="notdone" data-id="${esc(h.id)}" aria-label="Cross ${esc(h.name)}" title="Cross">✕</button><button type="button" class="is-skip ${st==='skipped'?'chosen':''}${b}" data-check="skipped" data-id="${esc(h.id)}" title="Skip" aria-label="Skip">↷</button></div></div>`;
+    return `<div class="checkin-item"><div class="checkin-name">${esc(h.name)}</div><div class="checkin-options"><button type="button" class="is-done ${st==='done'?'chosen':''}" data-check="done" data-id="${esc(h.id)}" aria-label="${st==='done'?'Untick':'Tick'} ${esc(h.name)}" aria-pressed="${st==='done'}" title="${st==='done'?'Untick':'Tick'}">✓</button><button type="button" class="is-notdone ${st==='notdone'?'chosen':''}" data-check="notdone" data-id="${esc(h.id)}" aria-label="${st==='notdone'?'Untick':'Cross'} ${esc(h.name)}" aria-pressed="${st==='notdone'}" title="${st==='notdone'?'Untick':'Cross'}">✕</button><button type="button" class="is-skip ${st==='skipped'?'chosen':''}${b}" data-check="skipped" data-id="${esc(h.id)}" title="${st==='skipped'?'Untick':'Skip'}" aria-label="${st==='skipped'?'Untick '+esc(h.name):'Skip'}" aria-pressed="${st==='skipped'}">↷</button></div></div>`;
   }).join('');
   list.querySelectorAll('[data-check]').forEach(btn=>btn.onclick=()=>{
     const h=data.habits.find(x=>String(x.id)===String(btn.dataset.id));
     if(!h)return;
     h.logs=h.logs||{};
-    h.logs[today]=btn.dataset.check;
+    const next=btn.dataset.check;
+    const isUntick=h.logs[today]===next;
+    if(isUntick)delete h.logs[today];
+    else h.logs[today]=next;
     persist(null,'Changes could not be saved in this browser.');
-    blinkId=btn.dataset.check==='skipped'?String(h.id):null;
+    blinkId=(!isUntick&&next==='skipped')?String(h.id):null;
     renderCheckins();
     if(blinkId)setTimeout(()=>{if(blinkId===String(h.id))blinkId=null},1000);
   });
