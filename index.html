@@ -17,6 +17,9 @@ body{font-family:Manrope,'Segoe UI',sans-serif;background:var(--bg);color:var(--
 .wrap{max-width:1050px;margin:auto;padding:24px 16px}.tabs{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:12px;background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:0 8px 25px #102e1d0d;margin-top:-36px;position:relative;z-index:2}
 .tab{border:1px solid #9bcdaa;background:linear-gradient(180deg,#f4fbf5,#e9f4ec);color:#315b40;padding:10px 16px;border-radius:10px;font:700 .86rem Manrope;cursor:pointer;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:.18s;box-shadow:0 3px 10px #21865320}.tab.active,.tab:hover{background:#1d7048;border-color:#1d7048;color:#fff;box-shadow:0 3px 9px #1d70482b}.tab.history-tab{background:linear-gradient(180deg,#eaf6ed,#dcefe1);border-color:#9bcdaa;color:#245b39;box-shadow:0 3px 10px #21865320}.tab.history-tab.active,.tab.history-tab:hover{background:#1d7048;border-color:#1d7048;color:#fff;box-shadow:0 4px 12px #21865345}
 main{padding-top:25px!important}.home-view,.habit-view,.history-view{display:none}.home-view.active,.habit-view.active,.history-view.active{display:block}
+body.subpage .hero,body.subpage .tabs{display:none!important}
+body.subpage .wrap{padding-top:26px;padding-bottom:40px}
+body.subpage main{padding-top:0!important}
 .habit-card,.reflection-card,.history-card{background:white;border:1px solid var(--line);border-radius:16px;padding:23px;box-shadow:0 7px 24px #102e1d09}.habit-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}.habit-head h2{font-size:1.35rem;color:var(--forest);overflow-wrap:anywhere}.habit-meta{font-size:.8rem;color:var(--muted);margin-top:4px}.head-actions{display:flex;gap:7px}.small-btn{border:0;border-radius:9px;padding:8px 12px;font:700 .78rem Manrope;cursor:pointer;background:#eaf5ee;color:var(--forest)}.small-btn.delete{background:#fff0f0;color:#b74848}
 .progress-info{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:20px 0 8px;font-size:.8rem;color:var(--muted)}.progress-info strong{color:var(--green)}.progress{height:9px;background:#e9efeb;border-radius:10px;overflow:hidden}.progress span{display:block;height:100%;background:linear-gradient(90deg,#218653,#76c995);border-radius:10px;transition:width .25s}
 .days-title{font-size:.92rem;font-weight:800;color:var(--forest);margin:22px 0 11px}.day-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:10px}.day-box{min-height:76px;padding:8px 4px;border:1px solid #cfe3d4;background:linear-gradient(160deg,#f7fcf8,#e8f4eb);color:#315b40;border-radius:12px;font:800 .9rem Manrope;cursor:pointer;transition:.15s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;box-shadow:0 2px 6px #173c2410}.day-box:hover{transform:translateY(-2px);border-color:#8fc5a0}.day-box .day-number{font-size:1rem;line-height:1.2}.day-box .day-date{font-size:.68rem;font-weight:700;opacity:.9}.day-box .day-state{font-size:.62rem;font-weight:800;text-transform:capitalize;opacity:.9}.day-box.done{background:#dff2e4;border-color:#9bcdaa;color:#23633b}.day-box.skipped{background:#fff0d2;border-color:#edcf8b;color:#80540c}.day-box.missed{background:#fde5e3;border-color:#eab0aa;color:#a33c37}.day-box.pending{background:#edf3f8;border-color:#d3e0eb;color:#526b7e}.day-box.selected{outline:3px solid #e9bd59;outline-offset:2px}
@@ -73,7 +76,6 @@ main{padding-top:25px!important}.home-view,.habit-view,.history-view{display:non
 .habit-view .head-actions,.habit-view .day-actions,.habit-view .legend{display:none!important}
 @media(max-width:600px){.checkin-item{align-items:center;padding:11px 10px}.checkin-name{font-size:.85rem}.checkin-options{gap:5px}.checkin-options button{min-width:37px;padding:8px 9px}.habit-view .habit-head{padding:21px 18px}.habit-view .day-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}}
 
-
 /* Final visual refinements */
 .tab[data-habit-tab]{border:1px solid #8fc5a0;box-shadow:0 3px 11px #21865325}
 .tab.history-tab{border-color:#8fc5a0;box-shadow:0 3px 11px #21865325}
@@ -116,7 +118,6 @@ main{padding-top:25px!important}.home-view,.habit-view,.history-view{display:non
 .reflection-fab{display:block}
 @media(max-width:600px){.habit-actions-footer{margin-top:14px}.checkin-name{font-size:.98rem!important}}
 
-
 /* Final layout fixes: full-width habit progress and subtle green habit-tab outline */
 .habit-view .habit-head .habit-progress-track,
 .habit-view .habit-head .habit-progress-caption {
@@ -129,7 +130,6 @@ main{padding-top:25px!important}.home-view,.habit-view,.history-view{display:non
   border: 1px solid #218653 !important;
   box-shadow: 0 2px 7px rgba(33,134,83,.10);
 }
-
 
 /* Corrected: habit progress fills the entire green header width */
 .habit-view .habit-head {
@@ -159,7 +159,6 @@ main{padding-top:25px!important}.home-view,.habit-view,.history-view{display:non
   }
 }
 
-
 /* Only the requested changes: matching borders and fully colored habit-history days */
 .tab[data-tab="home"],
 .tab[data-tab="history"] {
@@ -181,12 +180,11 @@ main{padding-top:25px!important}.home-view,.habit-view,.history-view{display:non
   border-color: #e2b026 !important;
   color: #fff !important;
 }
-
 </style>
 </head>
 <body>
 <header class="hero">
-  <h1 style="margin-top: 30px ;">Personal Habit Tracker</h1>
+  <h1 style="margin-top: 20px;">Personal Habit Tracker</h1>
   <p class="tagline">Build Better Habits, Build a Better You <span class="year">2027</span></p>
   <button class="add-btn" id="addHabitBtn">Add New Habit +</button>
 </header>
@@ -258,10 +256,78 @@ let activeHabitId=null,selectedDay=null;
 const save=()=>localStorage.setItem(KEY,JSON.stringify(data));
 function endDate(h){return dateAdd(h.start,h.duration-1)}
 function getStatus(h,date){const saved=h.logs?.[date];if(saved==='done'||saved==='skipped'||saved==='notdone')return saved;return 'pending'}
-function showHome(){$('reflectionFab').style.display='block';activeHabitId=null;selectedDay=null;$('homeView').classList.add('active');$('habitView').classList.remove('active');$('historyView').classList.remove('active');$('dailyReflection').value=data.reflections[todayISO()]||'';setReflectionStatus();renderCheckins();renderTabs();window.scrollTo({top:0,behavior:'smooth'})}
-function showHistory(){$('reflectionFab').style.display='none';$('reflectionCard').hidden=true;$('reflectionFab').classList.remove('open');activeHabitId='__history__';$('homeView').classList.remove('active');$('habitView').classList.remove('active');$('historyView').classList.add('active');renderTabs();renderHistory();window.scrollTo({top:0,behavior:'smooth'})}
-function openHabit(id){$('reflectionFab').style.display='none';$('reflectionCard').hidden=true;$('reflectionFab').classList.remove('open');activeHabitId=id;selectedDay=null;$('homeView').classList.remove('active');$('historyView').classList.remove('active');$('habitView').classList.add('active');renderTabs();renderHabit();window.scrollTo({top:0,behavior:'smooth'})}
-function renderTabs(){const nav=$('habitTabs');nav.innerHTML='<button class="tab '+(!activeHabitId?'active':'')+'" data-tab="home">Home</button><button class="tab history-tab '+(activeHabitId==='__history__'?'active':'')+'" data-tab="history">Daily Check-in</button>'+data.habits.map(h=>`<button class="tab ${String(h.id)===String(activeHabitId)?'active':''}" data-habit-tab="${esc(h.id)}" title="${esc(h.name)}">${esc(h.name)}</button>`).join('');nav.querySelector('[data-tab="home"]').onclick=showHome;nav.querySelector('[data-tab="history"]').onclick=showHistory;nav.querySelectorAll('[data-habit-tab]').forEach(b=>b.onclick=()=>openHabit(b.dataset.habitTab))}
+
+function showHome(skipHash){
+  document.body.classList.remove('subpage');
+  $('reflectionFab').style.display='block';
+  activeHabitId=null;
+  selectedDay=null;
+  $('homeView').classList.add('active');
+  $('habitView').classList.remove('active');
+  $('historyView').classList.remove('active');
+  $('dailyReflection').value=data.reflections[todayISO()]||'';
+  setReflectionStatus();
+  renderCheckins();
+  renderTabs();
+  if(!skipHash && location.hash!=='#/' && location.hash!=='') location.hash='#/';
+  window.scrollTo({top:0,behavior:'auto'});
+}
+
+function showHistory(skipHash){
+  document.body.classList.add('subpage');
+  $('reflectionFab').style.display='none';
+  $('reflectionCard').hidden=true;
+  $('reflectionFab').classList.remove('open');
+  activeHabitId='__history__';
+  $('homeView').classList.remove('active');
+  $('habitView').classList.remove('active');
+  $('historyView').classList.add('active');
+  renderTabs();
+  renderHistory();
+  if(!skipHash) location.hash='#/history';
+  window.scrollTo({top:0,behavior:'auto'});
+}
+
+function openHabit(id,skipHash){
+  const exists=data.habits.some(x=>String(x.id)===String(id));
+  if(!exists){showHome();return;}
+  document.body.classList.add('subpage');
+  $('reflectionFab').style.display='none';
+  $('reflectionCard').hidden=true;
+  $('reflectionFab').classList.remove('open');
+  activeHabitId=id;
+  selectedDay=null;
+  $('homeView').classList.remove('active');
+  $('historyView').classList.remove('active');
+  $('habitView').classList.add('active');
+  renderTabs();
+  renderHabit();
+  if(!skipHash) location.hash='#/habit/'+encodeURIComponent(id);
+  window.scrollTo({top:0,behavior:'auto'});
+}
+
+function syncRouteFromHash(){
+  const raw=location.hash.replace(/^#/,'');
+  if(raw==='/history'){showHistory(true);return;}
+  const m=raw.match(/^\/habit\/(.+)$/);
+  if(m&&m[1]){
+    let id=m[1];
+    try{id=decodeURIComponent(id);}catch(e){}
+    openHabit(id,true);
+    return;
+  }
+  showHome(true);
+}
+window.addEventListener('hashchange',syncRouteFromHash);
+
+function renderTabs(){
+  const nav=$('habitTabs');
+  nav.innerHTML='<button class="tab '+(!activeHabitId?'active':'')+'" data-tab="home">Home</button><button class="tab history-tab '+(activeHabitId==='__history__'?'active':'')+'" data-tab="history">Daily Check-in</button>'+data.habits.map(h=>`<button class="tab ${String(h.id)===String(activeHabitId)?'active':''}" data-habit-tab="${esc(h.id)}" title="${esc(h.name)}">${esc(h.name)}</button>`).join('');
+  nav.querySelector('[data-tab="home"]').onclick=()=>showHome();
+  nav.querySelector('[data-tab="history"]').onclick=()=>showHistory();
+  nav.querySelectorAll('[data-habit-tab]').forEach(b=>b.onclick=()=>openHabit(b.dataset.habitTab));
+}
+
 function renderHabit(){
  const h=data.habits.find(x=>String(x.id)===String(activeHabitId));if(!h){showHome();return}
  const dates=Array.from({length:h.duration},(_,i)=>dateAdd(h.start,i));
@@ -272,7 +338,7 @@ function renderHabit(){
  <div class="day-grid">${dates.map((d,i)=>{const st=getStatus(h,d);const mark=st==='done'?'✓':st==='notdone'?'✕':st==='skipped'?'–':'';return `<div class="day-box ${st}" title="${pretty(d)}"><span class="day-number">${i+1} ${mark}</span><span class="day-date">${pretty(d)}</span></div>`}).join('')}</div><div class="habit-actions-footer"><button class="small-btn" id="editCurrentHabit" type="button">Edit</button><button class="small-btn delete" id="deleteCurrentHabit" type="button">Delete</button></div>`;
  $('editCurrentHabit').onclick=()=>editHabit(h);$('deleteCurrentHabit').onclick=()=>deleteHabit(h);
 }
-function setDayStatus(h,value){if(!selectedDay)return;if(!h.logs)h.logs={};h.logs[selectedDay]=value;save();renderHabit();renderCheckins()}
+
 function renderCheckins(){
  const list=$('checkinList');if(!list)return;const today=todayISO();
  const active=data.habits.filter(h=>today>=h.start&&today<=endDate(h));
@@ -280,6 +346,7 @@ function renderCheckins(){
  list.innerHTML=active.map(h=>{const st=h.logs?.[today]||'';return `<div class="checkin-item"><div class="checkin-name">${esc(h.name)}</div><div class="checkin-options"><button class="is-done ${st==='done'?'chosen':''}" data-check="done" data-id="${esc(h.id)}" aria-label="Tick ${esc(h.name)}" title="Tick">✓</button><button class="is-notdone ${st==='notdone'?'chosen':''}" data-check="notdone" data-id="${esc(h.id)}" aria-label="Cross ${esc(h.name)}" title="Cross">✕</button><button class="is-skip ${st==='skipped'?'chosen':''}" data-check="skipped" data-id="${esc(h.id)}" title="Skip" aria-label="Skip">↷</button></div></div>`}).join('');
  list.querySelectorAll('[data-check]').forEach(b=>b.onclick=()=>{const h=data.habits.find(x=>String(x.id)===String(b.dataset.id));if(!h.logs)h.logs={};h.logs[today]=b.dataset.check;save();renderCheckins();if(b.dataset.check==='skipped'){const skip=[...list.querySelectorAll('[data-check="skipped"]')].find(x=>x.dataset.id===String(h.id));if(skip)skip.classList.add('blink')}if(String(activeHabitId)===String(h.id))renderHabit()});
 }
+
 let editingHabitId=null;
 function editHabit(h){editingHabitId=h.id;$('editHabitName').value=h.name;$('editHabitDuration').value=String(h.duration);$('editHabitModal').classList.add('show');$('editHabitName').focus()}
 function closeEditHabitModal(){$('editHabitModal').classList.remove('show');editingHabitId=null}
@@ -314,6 +381,7 @@ function saveEditedHabit(event){
     alert('Changes could not be saved in this browser. Please check browser storage and try again.');
   }
 }
+
 function deleteHabit(h){
   if(!confirm('Delete this habit and its saved tracking history?'))return;
   const previous=data.habits.slice();
@@ -333,13 +401,22 @@ function deleteHabit(h){
     if(String(activeHabitId)===String(h.id))renderHabit();
   }
 }
+
 function openModal(){const modal=$('habitModal');if(!modal)return;$('habitStart').value=todayISO();modal.classList.add('show');$('habitName').focus()}
 function closeModal(){$('habitModal').classList.remove('show');$('habitForm').reset()}
-function setReflectionStatus(message){$('reflectionStatus').textContent=message|| (data.reflections[todayISO()]?'✓ Reflection saved for today.':'Your reflection has not been saved yet.')}
+function setReflectionStatus(message){$('reflectionStatus').textContent=message||(data.reflections[todayISO()]?'✓ Reflection saved for today.':'Your reflection has not been saved yet.')}
 function saveReflection(){const value=$('dailyReflection').value.trim();if(!value){alert('Please write your reflection before saving.');$('dailyReflection').focus();return}data.reflections[todayISO()]=value;save();setReflectionStatus('✓ Reflection saved successfully.');renderHistory();$('reflectionCard').hidden=true;$('reflectionFab').classList.remove('open');$('reflectionFab').setAttribute('aria-label','Open daily reflection')}
 function renderHistory(){const entries=Object.entries(data.reflections).filter(([,v])=>String(v).trim()).sort(([a],[b])=>b.localeCompare(a));$('historyList').innerHTML=entries.length?entries.map(([date,value])=>`<article class="history-entry"><time>${pretty(date)}</time><p>${esc(value)}</p></article>`).join(''):'<div class="empty-history">No saved reflections yet. Your reflections will appear here after you press Save Reflection.</div>'}
-$('addHabitBtn').addEventListener('click',event=>{event.preventDefault();openModal()});$('cancelModal').onclick=closeModal;$('cancelEditHabit').onclick=closeEditHabitModal;$('editHabitForm').addEventListener('submit',saveEditedHabit);$('editHabitModal').addEventListener('click',e=>{if(e.target===$('editHabitModal'))closeEditHabitModal()});
-$('reflectionFab').onclick=()=>{const card=$('reflectionCard');const opening=card.hidden;card.hidden=!opening;$('reflectionFab').classList.toggle('open',opening);$('reflectionFab').setAttribute('aria-label',opening?'Close daily reflection':'Open daily reflection');if(opening){$('dailyReflection').focus();card.scrollIntoView({behavior:'smooth',block:'nearest'});}};$('habitModal').addEventListener('click',e=>{if(e.target===$('habitModal'))closeModal()});$('saveReflectionBtn').onclick=saveReflection;
+
+$('addHabitBtn').addEventListener('click',event=>{event.preventDefault();openModal()});
+$('cancelModal').onclick=closeModal;
+$('cancelEditHabit').onclick=closeEditHabitModal;
+$('editHabitForm').addEventListener('submit',saveEditedHabit);
+$('editHabitModal').addEventListener('click',e=>{if(e.target===$('editHabitModal'))closeEditHabitModal()});
+$('reflectionFab').onclick=()=>{const card=$('reflectionCard');const opening=card.hidden;card.hidden=!opening;$('reflectionFab').classList.toggle('open',opening);$('reflectionFab').setAttribute('aria-label',opening?'Close daily reflection':'Open daily reflection');if(opening){$('dailyReflection').focus();card.scrollIntoView({behavior:'smooth',block:'nearest'});}};
+$('habitModal').addEventListener('click',e=>{if(e.target===$('habitModal'))closeModal()});
+$('saveReflectionBtn').onclick=saveReflection;
+
 function createHabit(){
   const name=$('habitName').value.trim();
   const durationText=$('habitDuration').value.trim();
@@ -366,7 +443,10 @@ function createHabit(){
 $('saveHabitBtn').addEventListener('click',createHabit);
 $('habitForm').addEventListener('submit',event=>{event.preventDefault();createHabit();});
 
-$('dailyReflection').value=data.reflections[todayISO()]||'';setReflectionStatus();$('reflectionFab').style.display='block';renderCheckins();renderTabs();renderHistory();
+$('dailyReflection').value=data.reflections[todayISO()]||'';
+setReflectionStatus();
+renderHistory();
+syncRouteFromHash();
 </script>
 </body>
 </html>
